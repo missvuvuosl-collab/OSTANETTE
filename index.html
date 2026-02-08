@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Générateur d'images simples</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Outil rapide</p>
+        <h1>Générez des photos simples en quelques clics</h1>
+        <p class="subtitle">
+          Choisissez un format, un style et une palette. L'image se met à jour
+          instantanément.
+        </p>
+      </header>
+
+      <section class="layout">
+        <div class="panel">
+          <h2>Paramètres</h2>
+          <form id="controls" class="controls">
+            <label>
+              Taille
+              <select id="size">
+                <option value="512">512 × 512</option>
+                <option value="768">768 × 768</option>
+                <option value="1024">1024 × 1024</option>
+              </select>
+            </label>
+
+            <label>
+              Style
+              <select id="style">
+                <option value="shapes">Formes géométriques</option>
+                <option value="gradient">Dégradé doux</option>
+                <option value="pattern">Motif minimal</option>
+              </select>
+            </label>
+
+            <label>
+              Couleur 1
+              <input type="color" id="color-primary" value="#5B8DEF" />
+            </label>
+
+            <label>
+              Couleur 2
+              <input type="color" id="color-secondary" value="#F5B971" />
+            </label>
+
+            <label>
+              Couleur 3
+              <input type="color" id="color-accent" value="#2E2B2B" />
+            </label>
+
+            <div class="actions">
+              <button type="button" id="generate">Générer</button>
+              <button type="button" id="download" class="ghost">
+                Télécharger
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="preview">
+          <div class="preview-header">
+            <h2>Aperçu</h2>
+            <p class="hint">Cliquez sur générer pour une nouvelle variation.</p>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="canvas" width="768" height="768"></canvas>
+            <div id="loader" class="loader" aria-hidden="true">
+              Génération…
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
